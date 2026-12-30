@@ -86,11 +86,11 @@ You will see the shell, the splash and the sign-in screen. Songs need the `/api`
 ## Screenshots
 
 | Home feed | For You |
-| --- | --- |
-| ![Home feed with trending and latest releases](docs/screenshots/home.png) | ![For You feed with picked songs](docs/screenshots/foryou.png) |
+| :---: | :---: |
+| <img src="docs/screenshots/home.png" width="180" alt="Home feed with trending and latest releases" /> | <img src="docs/screenshots/foryou.png" width="180" alt="For You feed with picked songs" /> |
 
 <p align="center">
-  <img src="docs/screenshots/splash.png" width="240" alt="Splash screen" />
+  <img src="docs/screenshots/splash.png" width="150" alt="Splash screen" />
 </p>
 
 ## Author
