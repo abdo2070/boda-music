@@ -90,7 +90,7 @@ You will see the shell, the splash and the sign-in screen. Songs need the `/api`
 | <img src="docs/screenshots/home.png" width="180" alt="Home feed with trending and latest releases" /> | <img src="docs/screenshots/foryou.png" width="180" alt="For You feed with picked songs" /> |
 
 <p align="center">
-  <img src="docs/screenshots/splash-app.png" width="150" alt="Splash screen" />
+  <img src="docs/screenshots/splash-tile.png" width="140" alt="Splash screen" />
 </p>
 
 ## Author
