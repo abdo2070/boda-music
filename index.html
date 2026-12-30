@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="BODA MUSIC" />
+  <title>BODA MUSIC</title>
+  <link rel="manifest" href="/manifest.webmanifest?v=9" />
+  <link rel="icon" type="image/webp" href="/icons/icon-192.webp?v=8" />
+  <link rel="apple-touch-icon" href="/icons/logo.jpg?v=8" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css?v=22" />
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+</head>
+<body>
+  <!-- Animated Crystal Launch Splash (YouTube Music / Spotify Style) -->
+  <div class="launch-splash" id="launchSplash" aria-hidden="true">
+    <div class="splash-ambient"></div>
+    <div class="splash-stage">
+      <div class="splash-emblem-wrap">
+        <span class="splash-ring splash-ring-1"></span>
+        <span class="splash-ring splash-ring-2"></span>
+        <span class="splash-sparkle sp-1"></span>
+        <span class="splash-sparkle sp-2"></span>
+        <span class="splash-sparkle sp-3"></span>
+        <span class="splash-sparkle sp-4"></span>
+        <div class="splash-crystal-frame">
+          <img src="/icons/logo.jpg?v=8" alt="BODA MUSIC" class="splash-logo-img" />
+          <div class="splash-sheen"></div>
+        </div>
+      </div>
+      <div class="splash-wordmark">
+        <span class="splash-word-boda">BODA</span>
+        <span class="splash-word-music">MUSIC</span>
+      </div>
+      <div class="splash-eq" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Google Sign-In Gate (Shown once until signed in; 100% offline-friendly afterwards) -->
+  <div class="auth-gate" id="authGate" hidden aria-hidden="true">
+    <div class="auth-ambient"></div>
+    <div class="auth-card">
+      <div class="auth-logo-wrap">
+        <img src="/icons/logo.jpg?v=8" alt="BODA MUSIC" class="auth-logo" />
+      </div>
+      <h1 class="auth-title">BODA <span>MUSIC</span></h1>
+      <p class="auth-sub">Sign in with your Google account to keep your own personal Downloads library.</p>
+      <div class="google-btn-wrap" id="googleSignInBtnWrap"></div>
+      <p class="auth-status" id="authStatusText"></p>
+    </div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Top Brand Header -->
+    <header class="top-bar">
+      <div class="brand">
+        <img src="/icons/logo.jpg?v=8" alt="BODA MUSIC" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-name">BODA <span class="brand-accent">MUSIC</span></span>
+          <span class="brand-sub" id="greetingText">Good evening, Boda</span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="net-pill" id="netStatus">Online</span>
+        <div class="more-menu-wrap" id="appMoreWrap">
+          <button class="icon-btn more-btn" id="appMoreBtn" aria-label="More options" aria-haspopup="menu" aria-expanded="false" title="More">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
+              <circle cx="12" cy="5" r="1.9"/><circle cx="12" cy="12" r="1.9"/><circle cx="12" cy="19" r="1.9"/>
+            </svg>
+          </button>
+          <div class="more-dropdown" id="appMoreMenu" role="menu" hidden>
+            <div class="more-account-row" id="menuAccountRow" hidden>
+              <img class="more-account-avatar" id="menuUserAvatar" src="/icons/logo.jpg?v=8" alt="" referrerpolicy="no-referrer" />
+              <div class="more-account-info">
+                <div class="more-account-name" id="menuUserName">Boda</div>
+                <div class="more-account-email" id="menuUserEmail"></div>
+              </div>
+            </div>
+            <div class="more-dropdown-divider" id="menuAccountDivider" hidden></div>
+            <button type="button" class="more-dropdown-item" id="menuSignOutBtn" role="menuitem" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4"/>
+                <polyline points="16 17 21 12 16 7"/>
+                <line x1="21" y1="12" x2="9" y2="12"/>
+              </svg>
+              <span>Sign Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="main-content" id="mainContent">
+      <!-- TAB 1: FOR YOU -->
+      <section class="tab-view active" id="view-foryou" data-tab="foryou">
+        <!-- Spotify-style 2-Column Quick Picks Grid -->
+        <div class="section-block" id="quickGridSection" hidden>
+          <div class="quick-grid" id="quickGrid"></div>
+        </div>
+
+        <!-- Personalized For You Section -->
+        <div class="section-block" id="personalSection" hidden>
+          <div class="section-header">
+            <h2>Picked For You</h2>
+            <span class="section-tag">For You</span>
+          </div>
+          <div class="cards-scroll" id="personalList"></div>
+        </div>
+
+        <!-- Trending Section -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2>Trending Now</h2>
+            <button class="refresh-btn" id="refreshFeedBtn" title="Refresh">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 12a9 9 0 11-2.64-6.36"/>
+                <polyline points="21 3 21 9 15 9"/>
+              </svg>
+            </button>
+          </div>
+          <div class="cards-scroll" id="trendingList">
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+            <div class="skeleton-card"></div>
+          </div>
+        </div>
+
+        <!-- Latest Songs -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2>Latest Releases</h2>
+          </div>
+          <div class="track-list" id="latestList"></div>
+        </div>
+
+        <!-- Most Downloaded -->
+        <div class="section-block">
+          <div class="section-header">
+            <h2>Top Charts</h2>
+          </div>
+          <div class="track-list" id="topList"></div>
+        </div>
+
+        <!-- Offline Notice inside For You -->
+        <div class="empty-state" id="forYouOfflineBox" hidden>
+          <div class="empty-icon">📡</div>
+          <h3>You're Offline</h3>
+          <p>All your saved songs are ready to play in Downloads.</p>
+          <button class="btn-primary" id="goToDownloadsBtn">Open Downloads</button>
+        </div>
+      </section>
+
+      <!-- TAB 2: SEARCH -->
+      <section class="tab-view" id="view-search" data-tab="search">
+        <div class="search-box-wrap">
+          <div class="search-input-box">
+            <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="search"
+              id="searchInput"
+              placeholder="Search song, lyrics, or singer..."
+              autocomplete="off"
+              enterkeyhint="search"
+            />
+            <button class="clear-btn" id="clearSearchBtn" hidden aria-label="Clear">✕</button>
+          </div>
+          <button class="btn-search-go" id="searchGoBtn">Search</button>
+        </div>
+
+        <div class="chips-row" id="quickChips">
+          <button class="chip" data-q="حودة">Houda</button>
+          <button class="chip" data-q="عزيز مرقة">عزيز مرقة</button>
+          <button class="chip" data-q="رضا البحراوي">رضا البحراوي</button>
+          <button class="chip" data-q="عطار">عطار</button>
+          <button class="chip" data-q="حمو المرشدي">حمو المرشدي</button>
+          <button class="chip" data-q="تامر حسني">تامر حسني</button>
+          <button class="chip" data-q="عصام صاصا">عصام صاصا</button>
+        </div>
+
+        <div class="search-status" id="searchStatus"></div>
+        <div class="track-list" id="searchResults"></div>
+      </section>
+
+      <!-- TAB 3: DOWNLOADS -->
+      <section class="tab-view" id="view-downloads" data-tab="downloads">
+        <div class="downloads-hero">
+          <div class="downloads-hero-top">
+            <div>
+              <h2>Downloads</h2>
+            </div>
+          </div>
+          <div class="downloads-actions">
+            <button class="btn-primary" id="playAllOfflineBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+              Play All
+            </button>
+            <button class="btn-secondary" id="shuffleOfflineBtn">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+                <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+                <line x1="4" y1="4" x2="9" y2="9"/>
+              </svg>
+              Shuffle
+            </button>
+          </div>
+        </div>
+
+        <!-- Dynamic Downloads Artist Tabs: All Songs + Houda + All Other Artists -->
+        <div class="dl-subtabs" id="dlSubtabs"></div>
+
+        <div class="downloads-progress-bar" id="batchProgressWrap" hidden>
+          <div class="batch-progress-top">
+            <span id="batchProgressLabel">Downloading playlist...</span>
+            <div class="batch-progress-right">
+              <span id="batchProgressCount">0/0</span>
+              <button class="btn-stop-sm" id="stopBatchBtn">Stop</button>
+            </div>
+          </div>
+          <div class="batch-track">
+            <div class="batch-fill" id="batchProgressFill"></div>
+          </div>
+        </div>
+
+        <div class="downloads-toolbar" id="downloadsToolbar" hidden>
+          <div class="offline-filter-wrap" id="offlineFilterWrap" hidden>
+            <input type="search" id="offlineFilterInput" placeholder="Filter your downloads..." autocomplete="off" />
+          </div>
+          <button type="button" class="btn-delete-icon" id="toggleDeleteModeBtn" hidden title="Delete songs" aria-label="Delete songs">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6l-1 14a2 2 0 01-2 2H8a2 2 0 01-2-2L5 6"/>
+              <path d="M10 11v6"/><path d="M14 11v6"/>
+              <path d="M9 6V4a1 1 0 011-1h4a1 1 0 011 1v2"/>
+            </svg>
+          </button>
+          <button class="btn-download-all" id="downloadAllBtn" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+            <span id="downloadAllBtnText">Download All</span>
+          </button>
+        </div>
+
+        <div class="delete-selection-bar" id="deleteSelectionBar" hidden>
+          <div class="delete-bar-left">
+            <button type="button" class="delete-bar-select-all" id="selectAllDeleteBtn">Select All</button>
+            <span class="delete-bar-count" id="deleteSelectedCount">0 selected</span>
+          </div>
+          <div class="delete-bar-right">
+            <button type="button" class="delete-bar-cancel" id="cancelDeleteModeBtn">Cancel</button>
+            <button type="button" class="delete-bar-confirm" id="confirmDeleteSelectedBtn" disabled>Delete</button>
+          </div>
+        </div>
+
+        <div class="track-list" id="downloadsList"></div>
+
+        <div class="empty-state" id="downloadsEmpty">
+          <div class="empty-icon">🎧</div>
+          <h3>No downloads yet</h3>
+          <p>Tap the download icon next to any song in For You or Search to save it here.</p>
+        </div>
+      </section>
+    </main>
+
+    <!-- Floating Mini Player -->
+    <div class="mini-player" id="miniPlayer" hidden>
+      <div class="mini-progress-bar">
+        <div class="mini-progress-fill" id="miniProgressFill"></div>
+      </div>
+      <div class="mini-player-inner">
+        <div class="mini-track-tap" id="openFullPlayerBtn">
+          <img src="/icons/logo.jpg?v=8" alt="" class="mini-cover" id="miniCover" />
+          <div class="mini-info">
+            <div class="mini-title" id="miniTitle">Select a song</div>
+            <div class="mini-artist" id="miniArtist">BODA MUSIC</div>
+          </div>
+        </div>
+
+        <!-- Desktop Widescreen Center Player Bar Controls -->
+        <div class="desktop-center-controls">
+          <div class="desktop-btn-row">
+            <button class="desk-ctrl-btn" id="deskShuffleBtn" title="Shuffle">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+                <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+                <line x1="4" y1="4" x2="9" y2="9"/>
+              </svg>
+            </button>
+            <button class="desk-ctrl-btn" id="deskPrevBtn" title="Previous">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/></svg>
+            </button>
+            <button class="desk-play-btn" id="deskPlayBtn" aria-label="Play/Pause">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+            </button>
+            <button class="desk-ctrl-btn" id="deskNextBtn" title="Next">
+              <svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/></svg>
+            </button>
+            <button class="desk-ctrl-btn" id="deskRepeatBtn" title="Repeat">
+              <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/>
+                <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/>
+              </svg>
+            </button>
+            <button class="desk-ctrl-btn" id="deskRestartBtn" title="Restart Song">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
+              </svg>
+            </button>
+          </div>
+          <div class="desktop-seek-row">
+            <span id="deskCurrentTime">0:00</span>
+            <input type="range" id="deskSeekSlider" min="0" max="1000" value="0" step="1" />
+            <span id="deskDurationTime">0:00</span>
+          </div>
+        </div>
+
+        <div class="mini-controls">
+          <div class="desk-volume-wrap">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+              <path d="M15.54 8.46a5 5 0 010 7.07"/>
+              <path d="M19.07 4.93a10 10 0 010 14.14"/>
+            </svg>
+            <input type="range" id="deskVolumeSlider" min="0" max="100" value="100" step="1" aria-label="Volume" />
+          </div>
+          <button class="mini-btn" id="miniDlBtn" title="Download"></button>
+          <button class="mini-btn desk-pip-btn" id="deskPipBtn" title="Floating Mini Player (P)" aria-label="Floating Mini Player">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="4" width="20" height="16" rx="2.5"/>
+              <rect x="4.5" y="6.5" width="8.5" height="5.5" rx="1.2" fill="currentColor" stroke="none"/>
+            </svg>
+          </button>
+          <button class="mini-btn desk-expand-btn" id="deskExpandBtn" title="Now Playing View">
+            <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/>
+              <line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/>
+            </svg>
+          </button>
+          <button class="mini-btn mini-play-btn" id="miniPlayBtn" aria-label="Play/Pause">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation (3 Tabs) -->
+    <nav class="bottom-nav">
+      <button class="nav-item active" data-target="foryou">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/>
+        </svg>
+        <span>For You</span>
+      </button>
+      <button class="nav-item" data-target="search">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span>Search</span>
+      </button>
+      <button class="nav-item" data-target="downloads">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+        <span>Downloads</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- Full-Screen Now Playing Sheet -->
+  <div class="full-player" id="fullPlayer" aria-hidden="true">
+    <div class="full-backdrop" id="fullBackdrop"></div>
+    <div class="full-sheet">
+      <div class="full-header">
+        <button class="icon-btn" id="closeFullPlayerBtn" aria-label="Close">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="6 9 12 15 18 9"/>
+          </svg>
+        </button>
+        <div class="full-header-center">
+          <span class="full-source-label">BODA MUSIC</span>
+          <span class="full-mode-badge" id="fullModeBadge">Streaming</span>
+        </div>
+        <div class="full-header-actions">
+          <button class="icon-btn" id="restartTrackBtn" title="Restart Song">
+            <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 102.13-9.36L1 10"/>
+            </svg>
+          </button>
+          <button class="icon-btn" id="fullDlBtn" title="Download"></button>
+        </div>
+      </div>
+
+      <div class="full-art-wrap">
+        <img src="/icons/logo.jpg?v=8" alt="" class="full-cover" id="fullCover" />
+      </div>
+
+      <div class="full-meta">
+        <h2 class="full-title" id="fullTitle">Select a song</h2>
+        <p class="full-artist" id="fullArtist">BODA MUSIC</p>
+      </div>
+
+      <div class="full-progress">
+        <input type="range" id="seekSlider" min="0" max="1000" value="0" step="1" />
+        <div class="time-row">
+          <span id="currentTimeEl">0:00</span>
+          <span id="durationTimeEl">0:00</span>
+        </div>
+      </div>
+
+      <div class="full-controls">
+        <button class="ctrl-btn" id="shuffleBtn" title="Shuffle">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 3 21 3 21 8"/><line x1="4" y1="20" x2="21" y2="3"/>
+            <polyline points="21 16 21 21 16 21"/><line x1="15" y1="15" x2="21" y2="21"/>
+            <line x1="4" y1="4" x2="9" y2="9"/>
+          </svg>
+        </button>
+        <button class="ctrl-btn" id="prevBtn" title="Previous">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+            <path d="M6 6h2v12H6zm3.5 6l8.5 6V6z"/>
+          </svg>
+        </button>
+        <button class="ctrl-play-btn" id="fullPlayBtn" aria-label="Play/Pause">
+          <svg viewBox="0 0 24 24" width="32" height="32" fill="currentColor"><polygon points="6,4 20,12 6,20"/></svg>
+        </button>
+        <button class="ctrl-btn" id="nextBtn" title="Next">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor">
+            <path d="M6 18l8.5-6L6 6v12zM16 6v12h2V6h-2z"/>
+          </svg>
+        </button>
+        <button class="ctrl-btn" id="repeatBtn" title="Repeat">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="17 1 21 5 17 9"/><path d="M3 11V9a4 4 0 014-4h14"/>
+            <polyline points="7 23 3 19 7 15"/><path d="M21 13v2a4 4 0 01-4 4H3"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Data Download Confirmation Modal -->
+  <div class="data-modal-backdrop" id="mobileDataModal" hidden aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="mobileDataTitle">
+    <div class="data-modal-card">
+      <div class="data-modal-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M2 20h.01"/><path d="M7 20v-4"/><path d="M12 20v-8"/><path d="M17 20V8"/><path d="M22 4v16"/>
+        </svg>
+      </div>
+      <h3 class="data-modal-title" id="mobileDataTitle">Mobile Data Warning</h3>
+      <p class="data-modal-msg" id="mobileDataMsg">You're on mobile data. Download using cellular data?</p>
+      <div class="data-modal-actions">
+        <button type="button" class="data-modal-btn data-modal-cancel" id="mobileDataCancelBtn">Cancel</button>
+        <button type="button" class="data-modal-btn data-modal-ok" id="mobileDataOkBtn">Okay</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <audio id="audioEl" preload="metadata" playsinline></audio>
+  <script type="module" src="/app.js?v=25"></script>
+</body>
+</html>

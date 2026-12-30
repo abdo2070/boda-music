@@ -1,0 +1,17 @@
+{
+  "name": "BODA MUSIC",
+  "short_name": "BODA MUSIC",
+  "description": "BODA MUSIC — Personal Offline Music Player",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone"],
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "dir": "ltr",
+  "lang": "en",
+  "icons": [
+    { "src": "/icons/icon-192.webp?v=8", "sizes": "192x192", "type": "image/webp", "purpose": "any maskable" },
+    { "src": "/icons/icon-512.webp?v=8", "sizes": "512x512", "type": "image/webp", "purpose": "any maskable" }
+  ]
+}
